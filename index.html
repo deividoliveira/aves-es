@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KBG7H93F"></script>
+     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KBG7H93F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-    
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aves do Espírito Santo — Catálogo Completo (691 Espécies WikiAves)</title>
@@ -52,51 +52,82 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-        .modal-animate { animation: fadeIn 0.18s ease-out forwards; }
+        @keyframes slideUpSheet { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-animate { animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @media (min-width: 640px) {
+            .modal-animate { animation: fadeIn 0.18s ease-out forwards; }
+        }
+        /* Suporte a áreas seguras de smartphones modernos */
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900">
+<body class="min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-900 pb-20 sm:pb-0">
 
-    <!-- Cabeçalho -->
+    <!-- Cabeçalho Compacto e Responsivo -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-700 via-emerald-600 to-wiki-700 flex items-center justify-center text-white shadow-sm shrink-0">
-                    <i class="ph-fill ph-bird text-2xl"></i>
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="resetFilters()">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-700 via-emerald-600 to-wiki-700 flex items-center justify-center text-white shadow-sm shrink-0">
+                    <i class="ph-fill ph-bird text-xl sm:text-2xl"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="font-display font-bold text-base sm:text-xl text-slate-900 leading-tight">Aves do Espírito Santo</h1>
+                        <h1 class="font-display font-bold text-sm sm:text-xl text-slate-900 leading-tight truncate">Aves do Espírito Santo</h1>
                         <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-wiki-50 text-wiki-700 border border-wiki-200">Base WikiAves • 691 Espécies</span>
                     </div>
-                    <p class="text-xs text-slate-500 hidden sm:block">Checklist Completo da Avifauna Capixaba • Ordem Taxonômica CBRO • Deivid Oliveira</p>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Guia de Campo ES • 691 Espécies CBRO • Por Deivid Oliveira</p>
                 </div>
             </div>
 
-            <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 shrink-0">
-                <button id="btn-tab-catalog" onclick="switchView('catalog')" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm">
-                    <i class="ph ph-binoculars text-base"></i>
-                    <span>Catálogo (691)</span>
-                </button>
-                <button id="btn-tab-stats" onclick="switchView('stats')" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    <i class="ph ph-chart-bar text-base"></i>
-                    <span>Estatísticas ES</span>
-                </button>
-                <button id="btn-tab-quiz" onclick="switchView('quiz')" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    <i class="ph ph-brain text-base"></i>
-                    <span>Quiz</span>
-                </button>
-            </nav>
+            <!-- Indicador rápido no mobile + Navegação Desktop -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="mobile-header-count" class="sm:hidden px-2.5 py-1 rounded-lg bg-brand-50 border border-brand-200 text-brand-800 font-display font-bold text-xs">
+                    691 spp.
+                </span>
+
+                <nav class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+                    <button id="btn-tab-catalog" onclick="switchView('catalog')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm">
+                        <i class="ph ph-binoculars text-base"></i>
+                        <span>Catálogo (691)</span>
+                    </button>
+                    <button id="btn-tab-stats" onclick="switchView('stats')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="ph ph-chart-bar text-base"></i>
+                        <span>Estatísticas ES</span>
+                    </button>
+                    <button id="btn-tab-quiz" onclick="switchView('quiz')" class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                        <i class="ph ph-brain text-base"></i>
+                        <span>Quiz</span>
+                    </button>
+                </nav>
+            </div>
         </div>
     </header>
 
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR FIXA PARA CAMPO (APENAS MOBILE) -->
+    <nav aria-label="Navegação rápida de campo" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] pb-safe">
+        <div class="grid grid-cols-3 h-16">
+            <button id="mob-tab-catalog" onclick="switchView('catalog')" class="flex flex-col items-center justify-center gap-0.5 text-brand-700 font-bold text-[11px] transition-colors">
+                <i class="ph-fill ph-binoculars text-xl"></i>
+                <span>Guia (691)</span>
+            </button>
+            <button id="mob-tab-stats" onclick="switchView('stats')" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium text-[11px] transition-colors">
+                <i class="ph ph-map-trifold text-xl"></i>
+                <span>Polos & Dados</span>
+            </button>
+            <button id="mob-tab-quiz" onclick="switchView('quiz')" class="flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium text-[11px] transition-colors">
+                <i class="ph ph-brain text-xl"></i>
+                <span>Quiz Campo</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- VISÃO 1: CATÁLOGO COMPLETO (691 ESPÉCIES) -->
-    <main id="view-catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main id="view-catalog" class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-3.5 sm:py-6">
         
-        <!-- Painel de Estatísticas Reais WikiAves ES -->
-        <section class="bg-gradient-to-r from-brand-50 via-white to-wiki-50 rounded-2xl p-5 sm:p-6 border border-slate-200 mb-6 shadow-sm">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div class="max-w-xl">
+        <!-- Painel de Estatísticas Reais WikiAves ES (Compacto no mobile para ir direto às aves) -->
+        <section class="bg-gradient-to-r from-brand-50 via-white to-wiki-50 rounded-2xl p-3.5 sm:p-6 border border-slate-200 mb-3.5 sm:mb-6 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-5">
+                <div class="max-w-xl hidden sm:block">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-semibold mb-2">
                         <i class="ph-fill ph-check-circle"></i>
                         <span>Checklist Integral • Espírito Santo (WikiAves / CBRO)</span>
@@ -110,129 +141,158 @@
                 </div>
 
                 <!-- Números Oficiais do WikiAves ES -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
-                    <div class="bg-white p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
-                        <span class="block font-display font-extrabold text-xl sm:text-2xl text-brand-700" id="stat-total">691</span>
-                        <span class="text-[11px] text-slate-500 font-medium">Espécies no ES</span>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 shrink-0">
+                    <div class="bg-white p-2 sm:p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
+                        <span class="block font-display font-extrabold text-base sm:text-2xl text-brand-700" id="stat-total">691</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight block">Espécies ES</span>
                     </div>
-                    <div class="bg-white p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
-                        <span class="block font-display font-extrabold text-xl sm:text-2xl text-wiki-700" id="stat-families">82</span>
-                        <span class="text-[11px] text-slate-500 font-medium">Famílias CBRO</span>
+                    <div class="bg-white p-2 sm:p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
+                        <span class="block font-display font-extrabold text-base sm:text-2xl text-wiki-700" id="stat-families">82</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight block">Famílias</span>
                     </div>
-                    <div class="bg-white p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
-                        <span class="block font-display font-extrabold text-xl sm:text-2xl text-rose-600">195.472</span>
-                        <span class="text-[11px] text-slate-500 font-medium">Registros WikiAves</span>
+                    <div class="bg-white p-2 sm:p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
+                        <span class="block font-display font-extrabold text-base sm:text-2xl text-rose-600">195k</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight block">Registros</span>
                     </div>
-                    <div class="bg-white p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
-                        <span class="block font-display font-extrabold text-xl sm:text-2xl text-slate-900" id="stat-showing">691</span>
-                        <span class="text-[11px] text-slate-500 font-medium">Filtradas Agora</span>
+                    <div class="bg-white p-2 sm:p-3 rounded-xl border border-slate-200/90 text-center shadow-sm">
+                        <span class="block font-display font-extrabold text-base sm:text-2xl text-slate-900" id="stat-showing">691</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 font-medium leading-tight block">Filtradas</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Barra de Busca, Filtros e Alternância de Modo -->
-        <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm mb-6 space-y-4">
-            <div class="flex flex-col lg:flex-row gap-3">
-                <!-- Busca -->
-                <div class="relative flex-1">
-                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
-                    <input 
-                        type="text" 
-                        id="search-input" 
-                        placeholder="Buscar nas 691 espécies por nome popular, científico, inglês, família ou município..." 
-                        class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-                        oninput="applyFilters(true)"
-                    >
-                    <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
-                        <i class="ph-fill ph-x-circle text-lg"></i>
+        <!-- Barra de Busca, Filtros Avançados Recolhíveis no Mobile e Modo de Visualização -->
+        <section class="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200 shadow-sm mb-4 sm:mb-6 space-y-3">
+            <div class="flex flex-col lg:flex-row gap-2.5 sm:gap-3">
+                <!-- Linha Principal: Busca + Botão Filtros (Mobile) + Modo Lista/Grid -->
+                <div class="flex items-center gap-2 flex-1">
+                    <div class="relative flex-1">
+                        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Buscar ave, científico, inglês ou cidade..." 
+                            class="w-full pl-10 pr-9 py-3 sm:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+                            oninput="applyFilters(true)"
+                        >
+                        <button id="clear-search" onclick="clearSearch()" aria-label="Limpar busca" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1.5">
+                            <i class="ph-fill ph-x-circle text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Botão de Filtros Avançados no Mobile -->
+                    <button id="btn-toggle-mob-filters" onclick="toggleMobileFilters()" class="sm:hidden relative flex items-center gap-1.5 px-3.5 py-3 bg-slate-100 hover:bg-slate-200/70 text-slate-700 rounded-xl text-xs font-bold shrink-0">
+                        <i class="ph-bold ph-sliders-horizontal text-base"></i>
+                        <span>Filtros</span>
+                        <span id="active-filters-dot" class="hidden w-2 h-2 rounded-full bg-brand-600"></span>
                     </button>
-                </div>
 
-                <!-- Filtros Secundários -->
-                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 shrink-0">
-                    <select id="family-select" onchange="applyFilters(true)" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-500 cursor-pointer max-w-[190px]">
-                        <option value="Todos">Todas as Famílias</option>
-                    </select>
-
-                    <select id="region-select" onchange="applyFilters(true)" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-500 cursor-pointer max-w-[195px]">
-                        <option value="Todos">Todas as Regiões ES</option>
-                        <option value="Santa Teresa e Região Serrana">Santa Teresa / Serra</option>
-                        <option value="Linhares e Sooretama (Tabuleiros)">Linhares / Sooretama</option>
-                        <option value="Parque Nacional do Caparaó">Caparaó / Montanhas</option>
-                        <option value="Grande Vitória e Litoral Central">Grande Vitória / Litoral</option>
-                        <option value="Itaúnas, Conceição da Barra e Manguezais">Itaúnas / Manguezais</option>
-                        <option value="Ilhas Costeiras e Trindade">Ilhas / Trindade</option>
-                    </select>
-
-                    <select id="status-select" onchange="applyFilters(true)" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-500 cursor-pointer">
-                        <option value="Todos">Status / Endemismo</option>
-                        <option value="Endêmica">Endêmicas da Mata Atlântica</option>
-                        <option value="Ameaçada">Ameaçadas (CR, EN, VU)</option>
-                        <option value="Quase Ameaçada">Quase Ameaçadas (NT)</option>
-                        <option value="Pouco Preocupante">Pouco Preocupante (LC)</option>
-                    </select>
-
-                    <!-- Botões Cards vs Lista/Tabela -->
-                    <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 justify-self-end">
-                        <button id="btn-layout-grid" onclick="setLayoutMode('grid')" title="Visualização em Cards" class="p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all">
+                    <!-- Alternador Grade / Lista (Mobile) -->
+                    <div class="flex sm:hidden items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 shrink-0">
+                        <button id="btn-layout-grid-mob" onclick="setLayoutMode('grid')" title="Grade" class="p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all">
                             <i class="ph-bold ph-squares-four text-base"></i>
                         </button>
-                        <button id="btn-layout-table" onclick="setLayoutMode('table')" title="Visualização em Tabela Taxonômica" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all">
+                        <button id="btn-layout-table-mob" onclick="setLayoutMode('table')" title="Lista" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all">
                             <i class="ph-bold ph-list-dashes text-base"></i>
                         </button>
                     </div>
                 </div>
+
+                <!-- Seletores de Filtro Avançado (Visíveis no Desktop, recolhíveis no Mobile) -->
+                <div id="advanced-filters-panel" class="hidden sm:flex flex-col sm:flex-row flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2.5">
+                    <div class="relative flex-1 sm:w-48 lg:w-44">
+                        <select id="region-select" aria-label="Filtrar por Região do ES" onchange="applyFilters(true)" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 cursor-pointer">
+                            <option value="Todos">Todas Regiões ES</option>
+                            <option value="Santa Teresa e Região Serrana">Santa Teresa e Serrana</option>
+                            <option value="Linhares e Sooretama (Tabuleiros)">Linhares / Sooretama</option>
+                            <option value="Parque Nacional do Caparaó">Caparaó</option>
+                            <option value="Grande Vitória e Litoral Central">Grande Vitória / Litoral</option>
+                            <option value="Itaúnas, Conceição da Barra e Manguezais">Itaúnas / Norte</option>
+                            <option value="Ilhas Costeiras e Trindade">Ilhas e Trindade</option>
+                        </select>
+                    </div>
+
+                    <div class="relative flex-1 sm:w-44 lg:w-40">
+                        <select id="family-select" aria-label="Filtrar por Família" onchange="applyFilters(true)" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 cursor-pointer">
+                            <option value="Todos">Todas Famílias</option>
+                        </select>
+                    </div>
+
+                    <div class="relative flex-1 sm:w-44 lg:w-40">
+                        <select id="status-select" aria-label="Filtrar por Status" onchange="applyFilters(true)" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 cursor-pointer">
+                            <option value="Todos">Todos Status</option>
+                            <option value="Endêmica">Endêmica Mata Atlântica</option>
+                            <option value="Ameaçada">Ameaçada (VU/EN/CR)</option>
+                            <option value="Quase Ameaçada">Quase Ameaçada (NT)</option>
+                            <option value="Pouco Preocupante">Pouco Preocupante (LC)</option>
+                        </select>
+                    </div>
+
+                    <!-- Alternador Grade / Lista (Desktop) -->
+                    <div class="hidden sm:flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70 shrink-0">
+                        <button id="btn-layout-grid" onclick="setLayoutMode('grid')" title="Visualização em Grade" class="p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all">
+                            <i class="ph-bold ph-squares-four text-lg"></i>
+                        </button>
+                        <button id="btn-layout-table" onclick="setLayoutMode('table')" title="Visualização em Lista Compacta" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all">
+                            <i class="ph-bold ph-list-dashes text-lg"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Pílulas de Grandes Grupos -->
+            <!-- Pílulas de Categoria -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1" id="category-filters">
-                <button data-cat="Todos" onclick="setCategory('Todos')" class="cat-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all shrink-0">
+                <button data-cat="Todos" onclick="setCategory('Todos')" class="cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all shrink-0">
                     Todas (691)
                 </button>
-                <button data-cat="Passeriformes" onclick="setCategory('Passeriformes')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
-                    Passeriformes (Pássaros)
+                <button data-cat="Passeriformes" onclick="setCategory('Passeriformes')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                    Passeriformes
                 </button>
-                <button data-cat="Aquáticas e Marinhas" onclick="setCategory('Aquáticas e Marinhas')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
-                    Aquáticas, Limícolas e Marinhas
+                <button data-cat="Aquáticas e Marinhas" onclick="setCategory('Aquáticas e Marinhas')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                    Aquáticas e Marinhas
                 </button>
-                <button data-cat="Rapinantes e Corujas" onclick="setCategory('Rapinantes e Corujas')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                <button data-cat="Rapinantes e Corujas" onclick="setCategory('Rapinantes e Corujas')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
                     Rapinantes e Corujas
                 </button>
-                <button data-cat="Beija-flores e Andorinhões" onclick="setCategory('Beija-flores e Andorinhões')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                <button data-cat="Beija-flores e Andorinhões" onclick="setCategory('Beija-flores e Andorinhões')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
                     Beija-flores e Andorinhões
                 </button>
-                <button data-cat="Papagaios, Tucanos e Pica-paus" onclick="setCategory('Papagaios, Tucanos e Pica-paus')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                <button data-cat="Papagaios, Tucanos e Pica-paus" onclick="setCategory('Papagaios, Tucanos e Pica-paus')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
                     Papagaios, Tucanos e Pica-paus
                 </button>
-                <button data-cat="Inambus, Jacus e Pombas" onclick="setCategory('Inambus, Jacus e Pombas')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
+                <button data-cat="Inambus, Jacus e Pombas" onclick="setCategory('Inambus, Jacus e Pombas')" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0">
                     Inambus, Jacus e Pombas
                 </button>
             </div>
-        </section>
 
-        <!-- Barra de Paginação Superior -->
-        <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs text-slate-600">
-            <span id="pagination-info">Exibindo 1–36 de 691 espécies</span>
-            <div class="flex items-center gap-2">
-                <label for="page-size-select" class="text-slate-500">Por página:</label>
-                <select id="page-size-select" onchange="applyFilters(true)" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg font-semibold text-slate-700">
-                    <option value="24">24</option>
-                    <option value="36" selected>36</option>
-                    <option value="60">60</option>
-                    <option value="120">120</option>
-                </select>
-                <div class="flex items-center gap-1 ml-2" id="pagination-controls-top"></div>
+            <!-- Barra Superior de Paginação e Tamanho de Página -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 text-xs text-slate-500">
+                <div class="flex items-center gap-2">
+                    <span id="pagination-info" class="font-medium text-slate-600">Carregando espécies...</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center gap-1.5">
+                        <span>Por página:</span>
+                        <select id="page-size-select" onchange="applyFilters(true)" class="px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-700 focus:outline-none">
+                            <option value="24">24</option>
+                            <option value="36" selected>36</option>
+                            <option value="60">60</option>
+                            <option value="120">120</option>
+                        </select>
+                    </label>
+                    <div id="pagination-controls-top" class="flex items-center gap-1"></div>
+                </div>
             </div>
-        </div>
-
-        <!-- Grade de Cards -->
-        <section id="birds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         </section>
 
-        <!-- Tabela Taxonômica -->
-        <section id="birds-table-wrapper" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
+        <!-- Conteúdo do Catálogo: Grade e Tabela -->
+        <section id="catalog-results">
+            <!-- Grade de Cards -->
+            <div id="birds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+            <!-- Tabela / Lista Compacta de Campo -->
+            <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -250,177 +310,92 @@
             </div>
         </section>
 
-        <!-- Paginação Inferior -->
-        <div id="pagination-bottom" class="mt-8 flex flex-wrap items-center justify-center gap-2"></div>
-
-        <!-- Estado Vazio -->
-        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200">
-            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                <i class="ph ph-binoculars text-3xl"></i>
+        <!-- Estado Vazio (Nenhum resultado encontrado) -->
+        <div id="empty-state" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 mt-4">
+            <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <i class="ph ph-binoculars text-2xl"></i>
             </div>
-            <h3 class="font-display font-bold text-lg text-slate-800 mb-1">Nenhuma espécie encontrada</h3>
-            <p class="text-slate-500 text-sm max-w-md mx-auto mb-5">Tente ajustar os filtros ou buscar por outro termo.</p>
-            <button onclick="resetFilters()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl transition-colors">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-800 mb-1">Nenhuma espécie encontrada</h3>
+            <p class="text-slate-500 text-xs sm:text-sm max-w-md mx-auto mb-4">Tente buscar outro nome popular, nome científico, nome em inglês ou limpe os filtros aplicados.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold rounded-xl transition-colors">
                 Limpar Todos os Filtros
             </button>
         </div>
+
+        <!-- Barra de Paginação Inferior -->
+        <div id="pagination-bottom" class="flex flex-wrap items-center justify-center gap-2 mt-6"></div>
     </main>
 
-    <!-- VISÃO 2: ESTATÍSTICAS WIKIAVES ES & HOTSPOTS -->
-    <main id="view-stats" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="mb-6">
-            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Estatísticas Oficiais do Espírito Santo (WikiAves)</h2>
-            <p class="text-slate-600 text-sm mt-1">Panorama quantitativo da ciência cidadã e dos principais polos de observação de aves no estado.</p>
-        </div>
+    <!-- VISÃO 2: ESTATÍSTICAS E POLOS DO ESPÍRITO SANTO -->
+    <main id="view-stats" class="hidden flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6">
+        <section class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full bg-wiki-50 text-wiki-700 border border-wiki-200 text-xs font-bold">Panorama Ornitológico • Espírito Santo</span>
+                <span class="text-xs font-semibold text-slate-500">Base: 691 Espécies (WikiAves / CBRO)</span>
+            </div>
+            <h2 class="font-display font-extrabold text-xl sm:text-3xl text-slate-900 mb-2">Polos de Observação e Biodiversidade Capixaba</h2>
+            <p class="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed mb-6">
+                O Espírito Santo reúne matas de tabuleiro, florestas montanas, campos de altitude, restingas, manguezais e ilhas oceânicas em uma área compacta. Clique em qualquer polo abaixo para filtrar as espécies associadas no catálogo.
+            </p>
 
-        <!-- Indicadores WikiAves -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Espécies registradas</span>
-                <span class="font-display font-extrabold text-2xl text-rose-600">691</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Espécies com foto</span>
-                <span class="font-display font-extrabold text-2xl text-brand-700">687</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Espécies com som</span>
-                <span class="font-display font-extrabold text-2xl text-wiki-700">579</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Total de registros</span>
-                <span class="font-display font-extrabold text-2xl text-slate-900">195.472</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Total de fotos</span>
-                <span class="font-display font-extrabold text-2xl text-slate-900">185.178</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Total de sons</span>
-                <span class="font-display font-extrabold text-2xl text-slate-900">10.294</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                <span class="text-xs text-slate-500 block">Observadores</span>
-                <span class="font-display font-extrabold text-2xl text-amber-600">1.433</span>
-            </div>
-        </div>
-
-        <!-- Hotspots do Espírito Santo -->
-        <h3 class="font-display font-bold text-xl text-slate-900 mb-4">Principais Polos de Observação (Hotspots do ES)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Montanhas • 650–1.200 m</span>
-                        <span class="text-xs font-semibold text-slate-400">430+ espécies</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Santa Teresa & Região Serrana</h4>
-                    <p class="text-sm text-slate-600 mb-4">Capital Nacional do Beija-flor. Abriga o INMA (Museu Mello Leitão), Estação Biológica de Santa Lúcia e reservas de Vargem Alta, lar da raríssima Saíra-apunhalada.</p>
-                </div>
-                <button onclick="filterByHotspot('Santa Teresa e Região Serrana')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button onclick="filterByHotspot('Santa Teresa e Região Serrana')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Santa Teresa e Região Serrana</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Florestas úmidas de encosta e montanha, beija-flores, tangarás e aves endêmicas da Mata Atlântica.</p>
+                </button>
+                <button onclick="filterByHotspot('Linhares e Sooretama (Tabuleiros)')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Linhares e Sooretama (Tabuleiros)</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Grandes remanescentes de floresta de tabuleiro com espécies ameaçadas como mutum, harpia e jacu-estalo.</p>
+                </button>
+                <button onclick="filterByHotspot('Parque Nacional do Caparaó')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Parque Nacional do Caparaó</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Gradiente altitudinal de florestas nebulares a campos de altitude no entorno do Pico da Bandeira.</p>
+                </button>
+                <button onclick="filterByHotspot('Grande Vitória e Litoral Central')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Grande Vitória e Litoral Central</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Restingas, lagoas, baías e parques urbanos com alta concentração de registros e aves aquáticas/costeiras.</p>
+                </button>
+                <button onclick="filterByHotspot('Itaúnas, Conceição da Barra e Manguezais')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Itaúnas, Conceição da Barra e Manguezais</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Dunas, restingas e manguezais do norte capixaba, importantes para limícolas, garças e aves de borda.</p>
+                </button>
+                <button onclick="filterByHotspot('Ilhas Costeiras e Trindade')" class="text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-500 bg-slate-50/70 hover:bg-brand-50/40 transition-all">
+                    <div class="font-display font-bold text-slate-900 mb-1">Ilhas Costeiras e Trindade</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">Aves marinhas, albatrozes, atobás, fragatas e a grazina-de-trindade.</p>
                 </button>
             </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Matas de Tabuleiro</span>
-                        <span class="text-xs font-semibold text-slate-400">420+ espécies</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Linhares & Rebio Sooretama</h4>
-                    <p class="text-sm text-slate-600 mb-4">Maior bloco contínuo de Mata Atlântica de baixada do ES. Santuário do Mutum-do-sudeste, Chauá, Crejoá, Harpia e Urubu-rei.</p>
-                </div>
-                <button onclick="filterByHotspot('Linhares e Sooretama (Tabuleiros)')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
-                </button>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">Altitude • até 2.892 m</span>
-                        <span class="text-xs font-semibold text-slate-400">340+ espécies</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Parque Nacional do Caparaó</h4>
-                    <p class="text-sm text-slate-600 mb-4">Campos de altitude e matas nebulares no entorno do Pico da Bandeira (Dores do Rio Preto e Ibitirama), com endemismos montanos exclusivos.</p>
-                </div>
-                <button onclick="filterByHotspot('Parque Nacional do Caparaó')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
-                </button>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-bold">Restingas & Costões</span>
-                        <span class="text-xs font-semibold text-slate-400">350+ espécies</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Grande Vitória & Litoral Central</h4>
-                    <p class="text-sm text-slate-600 mb-4">Inclui Parque Paulo César Vinha (Guarapari), Fonte Grande, manguezais da Baía de Vitória e ilhas costeiras de nidificação de trinta-réis e fragatas.</p>
-                </div>
-                <button onclick="filterByHotspot('Grande Vitória e Litoral Central')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
-                </button>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">Dunas & Estuários</span>
-                        <span class="text-xs font-semibold text-slate-400">330+ espécies</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Itaúnas, Conceição da Barra e Manguezais</h4>
-                    <p class="text-sm text-slate-600 mb-4">Mosaico de dunas, alagados e manguezais no extremo norte capixaba e foz do Piraquê-Açu (Aracruz), rico em limícolas migratórias e aves aquáticas.</p>
-                </div>
-                <button onclick="filterByHotspot('Itaúnas, Conceição da Barra e Manguezais')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
-                </button>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">Oceânico • 1.140 km da costa</span>
-                        <span class="text-xs font-semibold text-slate-400">45+ espécies pelágicas</span>
-                    </div>
-                    <h4 class="font-display font-bold text-lg text-slate-900 mb-1">Ilha da Trindade & Martim Vaz</h4>
-                    <p class="text-sm text-slate-600 mb-4">Território oceânico vinculado a Vitória (ES). Único sítio reprodutivo da Grazina-de-trindade no Atlântico e colônia de aves marinhas oceânicas.</p>
-                </div>
-                <button onclick="filterByHotspot('Ilhas Costeiras e Trindade')" class="w-full py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs transition-colors">
-                    Filtrar Espécies desta Região →
-                </button>
-            </div>
-        </div>
+        </section>
     </main>
 
-    <!-- VISÃO 3: QUIZ ORNITOLÓGICO -->
-    <main id="view-quiz" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8">
+    <!-- VISÃO 3: QUIZ DE CAMPO -->
+    <main id="view-quiz" class="hidden flex-1 max-w-3xl w-full mx-auto px-3.5 sm:px-6 py-6 sm:py-10">
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="bg-gradient-to-r from-brand-700 via-emerald-800 to-wiki-800 p-6 sm:p-8 text-white flex items-center justify-between">
+            <div class="bg-gradient-to-r from-brand-700 to-brand-900 p-5 sm:p-7 text-white flex items-center justify-between">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-200 block mb-1">Ornitologia Capixaba</span>
-                    <h2 class="font-display font-bold text-xl sm:text-2xl">Desafio das 691 Aves do ES</h2>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-200 block mb-0.5">Desafio Ornitológico</span>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl">Quiz Aves do Espírito Santo</h2>
                 </div>
-                <div class="bg-white/15 backdrop-blur-sm px-4 py-2 rounded-xl text-right">
-                    <span class="text-xs text-brand-100 block">Pontuação</span>
-                    <span id="quiz-score" class="font-display font-extrabold text-xl">0 / 6</span>
+                <div class="bg-white/15 px-3.5 py-2 rounded-xl text-right">
+                    <span class="text-[11px] text-brand-100 block">Pontuação</span>
+                    <span id="quiz-score" class="font-display font-extrabold text-lg sm:text-xl">0 / 4</span>
                 </div>
             </div>
 
-            <div id="quiz-body" class="p-6 sm:p-8">
+            <div id="quiz-body" class="p-5 sm:p-8">
                 <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
-                    <span id="quiz-progress-text">Pergunta 1 de 6</span>
-                    <span id="quiz-percent">17%</span>
+                    <span id="quiz-progress-text">Pergunta 1 de 4</span>
+                    <span id="quiz-percent">25%</span>
                 </div>
                 <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
-                    <div id="quiz-progress-bar" class="h-full bg-brand-500 transition-all duration-300" style="width: 17%"></div>
+                    <div id="quiz-progress-bar" class="h-full bg-brand-500 transition-all duration-300" style="width: 25%"></div>
                 </div>
-                <h3 id="quiz-question" class="font-display font-bold text-lg text-slate-900 mb-5 leading-snug"></h3>
-                <div id="quiz-options" class="space-y-3"></div>
-                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm leading-relaxed"></div>
+
+                <h3 id="quiz-question" class="font-display font-bold text-base sm:text-xl text-slate-900 mb-5 leading-snug"></h3>
+                <div id="quiz-options" class="space-y-2.5"></div>
+                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
                 <div class="mt-6 flex justify-end">
-                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl shadow-sm transition-all flex items-center gap-2">
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl transition-all flex items-center gap-2">
                         <span>Próxima Pergunta</span>
                         <i class="ph-bold ph-arrow-right"></i>
                     </button>
@@ -431,42 +406,47 @@
                 <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
                     <i class="ph-fill ph-trophy text-3xl"></i>
                 </div>
-                <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2" id="quiz-result-title">Desafio Concluído!</h3>
-                <p class="text-slate-600 text-sm max-w-md mx-auto mb-6" id="quiz-result-desc"></p>
+                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mb-2">Quiz Concluído!</h3>
+                <p id="quiz-result-desc" class="text-slate-600 text-sm max-w-md mx-auto mb-6"></p>
                 <div class="flex flex-wrap justify-center gap-3">
-                    <button onclick="startQuiz()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl">Jogar Novamente</button>
-                    <button onclick="switchView('catalog')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl">Voltar ao Catálogo</button>
+                    <button onclick="startQuiz()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">Jogar Novamente</button>
+                    <button onclick="switchView('catalog')" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl">Voltar ao Catálogo</button>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- MODAL DE FICHA ORNITOLÓGICA -->
-    <div id="bird-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-sm overflow-y-auto" onclick="closeModalOnBackdrop(event)">
-        <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden modal-animate my-auto" onclick="event.stopPropagation()">
-            <div class="relative bg-slate-950 select-none">
-                <div class="relative h-60 sm:h-72 w-full overflow-hidden flex items-center justify-center">
+    <!-- MODAL DE FICHA ORNITOLÓGICA (BOTTOM-SHEET NO CELULAR / MODAL CENTRAL NO DESKTOP) -->
+    <div id="bird-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-slate-900/75 backdrop-blur-sm overflow-y-auto" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white w-full max-w-3xl rounded-t-3xl sm:rounded-3xl shadow-2xl border-t sm:border border-slate-200 overflow-hidden modal-animate max-h-[93vh] sm:max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+            <!-- Indicador de arraste mobile -->
+            <div class="sm:hidden bg-slate-950 pt-2 pb-1 flex justify-center shrink-0" onclick="closeModal()">
+                <div class="w-10 h-1 rounded-full bg-white/30"></div>
+            </div>
+
+            <div class="relative bg-slate-950 select-none shrink-0">
+                <div id="modal-photo-stage" class="relative h-52 sm:h-72 w-full overflow-hidden flex items-center justify-center">
                     <div id="modal-svg-fallback" class="absolute inset-0 flex items-center justify-center"></div>
                     <img id="modal-photo-blur" src="" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none">
                     <img id="modal-photo" src="" alt="" onclick="toggleLightbox(true)" title="Clique para ampliar" class="relative z-[1] max-h-full max-w-full w-auto h-full object-contain opacity-0 transition-all duration-300 cursor-zoom-in drop-shadow-2xl">
 
-                    <button id="modal-prev-photo" onclick="changeModalPhoto(-1)" aria-label="Anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md">
+                    <button id="modal-prev-photo" onclick="changeModalPhoto(-1)" aria-label="Anterior" class="hidden absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md">
                         <i class="ph-bold ph-caret-left text-lg"></i>
                     </button>
-                    <button id="modal-next-photo" onclick="changeModalPhoto(1)" aria-label="Próxima" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md">
+                    <button id="modal-next-photo" onclick="changeModalPhoto(1)" aria-label="Próxima" class="hidden absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md">
                         <i class="ph-bold ph-caret-right text-lg"></i>
                     </button>
 
-                    <button onclick="closeModal()" aria-label="Fechar" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow-md z-20">
-                        <i class="ph-bold ph-x text-base"></i>
+                    <button onclick="closeModal()" aria-label="Fechar" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-slate-900 flex items-center justify-center shadow-lg z-20">
+                        <i class="ph-bold ph-x text-lg"></i>
                     </button>
 
-                    <div class="absolute top-3.5 left-3.5 z-20 flex items-center gap-2">
-                        <span id="modal-photo-credit" class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white/90 text-[11px] font-medium flex items-center gap-1.5">
-                            <i class="ph ph-camera"></i>
-                            <span>Wikimedia Commons</span>
+                    <div class="absolute top-3 left-3 z-20 flex items-center gap-2 max-w-[75%]">
+                        <span id="modal-photo-credit" class="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-md text-white/90 text-[11px] font-medium flex items-center gap-1.5 truncate">
+                            <i class="ph ph-camera shrink-0"></i>
+                            <span class="truncate">Wikimedia Commons</span>
                         </span>
-                        <button id="modal-zoom-btn" onclick="toggleLightbox(true)" class="hidden px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold flex items-center gap-1">
+                        <button id="modal-zoom-btn" onclick="toggleLightbox(true)" class="hidden px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-md text-white text-[11px] font-semibold flex items-center gap-1 shrink-0">
                             <i class="ph-bold ph-arrows-out"></i>
                             <span class="hidden sm:inline">Ampliar</span>
                         </button>
@@ -474,31 +454,31 @@
                 </div>
 
                 <!-- Miniaturas -->
-                <div id="modal-thumbnails-bar" class="hidden bg-slate-900/95 border-t border-white/10 px-4 py-2 flex items-center justify-between gap-3">
+                <div id="modal-thumbnails-bar" class="hidden bg-slate-900/95 border-t border-white/10 px-3.5 sm:px-4 py-2 flex items-center justify-between gap-3">
                     <div id="modal-thumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
                     <span id="modal-photo-counter" class="text-[11px] font-semibold text-slate-400 shrink-0">1 / 1</span>
                 </div>
 
                 <!-- Cabeçalho Taxonômico -->
-                <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-6 sm:px-8 py-4 text-white border-t border-white/10">
+                <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-4 sm:px-8 py-3.5 sm:py-4 text-white border-t border-white/10">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                        <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                             <span id="modal-cbro-num" class="px-2 py-0.5 rounded-md bg-white/15 text-white font-mono text-xs font-bold">#001</span>
-                            <span id="modal-iucn" class="px-2.5 py-0.5 rounded-md text-xs font-bold">LC</span>
-                            <span id="modal-endemic-badge" class="hidden px-2.5 py-0.5 rounded-md bg-purple-500/30 border border-purple-400/50 text-purple-200 text-xs font-bold">Endêmica da Mata Atlântica</span>
+                            <span id="modal-iucn" class="px-2 py-0.5 rounded-md text-xs font-bold">LC</span>
+                            <span id="modal-endemic-badge" class="hidden px-2 py-0.5 rounded-md bg-purple-500/30 border border-purple-400/50 text-purple-200 text-xs font-bold">Endêmica MA</span>
                         </div>
-                        <a id="modal-wikiaves-link" href="https://www.wikiaves.com.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-wiki-600 hover:bg-wiki-500 text-white text-xs font-semibold transition-colors shadow-sm">
-                            <i class="ph-bold ph-arrow-square-out"></i>
-                            <span>Ver Fotos e Cantos no WikiAves</span>
+                        <a id="modal-wikiaves-link" href="https://www.wikiaves.com.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-wiki-600 hover:bg-wiki-500 active:bg-wiki-700 text-white text-xs font-bold transition-colors shadow-sm">
+                            <i class="ph-bold ph-speaker-high"></i>
+                            <span>Cantos & Fotos no WikiAves</span>
                         </a>
                     </div>
-                    <h2 id="modal-name" class="font-display font-extrabold text-xl sm:text-2xl text-white leading-tight">Nome Popular</h2>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-slate-300 text-xs sm:text-sm">
+                    <h2 id="modal-name" class="font-display font-extrabold text-lg sm:text-2xl text-white leading-tight">Nome Popular</h2>
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 mt-0.5 text-slate-300 text-xs sm:text-sm">
                         <span id="modal-scientific" class="italic font-medium text-emerald-300">Nome Científico</span>
                         <span class="opacity-40">•</span>
                         <span id="modal-english" class="font-medium text-sky-300">English Name</span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-[11px] text-slate-400">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-[11px] text-slate-400">
                         <span>Ordem: <strong id="modal-order" class="text-slate-200"></strong></span>
                         <span>›</span>
                         <span>Família: <strong id="modal-family" class="text-slate-200"></strong></span>
@@ -506,11 +486,11 @@
                 </div>
             </div>
 
-            <!-- Corpo da Ficha -->
-            <div class="p-6 sm:p-8 space-y-5 max-h-[50vh] overflow-y-auto">
+            <!-- Corpo da Ficha com Rolagem Fluida -->
+            <div class="p-4 sm:p-8 space-y-4 sm:space-y-5 overflow-y-auto flex-1 pb-safe">
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Diagnose e História Natural no Espírito Santo</h4>
-                    <p id="modal-desc" class="text-slate-700 text-sm leading-relaxed"></p>
+                    <h4 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Diagnose e História Natural no Espírito Santo</h4>
+                    <p id="modal-desc" class="text-slate-700 text-xs sm:text-sm leading-relaxed"></p>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -582,7 +562,7 @@
     <!-- Rodapé -->
     <footer class="bg-white border-t border-slate-200 py-6 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p><strong>Aves do Espírito Santo (691 Espécies)</strong> — Baseado nos dados estatísticos do WikiAves e lista taxonômica CBRO.</p>
+            <p><strong>Aves do Espírito Santo (691 Espécies)</strong> — Criado por <strong>Deivid Oliveira</strong> • Baseado nos dados estatísticos do WikiAves e lista taxonômica CBRO.</p>
             <p>Clique em qualquer espécie para abrir sua ficha completa, galeria de fotos e link direto ao WikiAves.</p>
         </div>
     </footer>
@@ -1658,32 +1638,52 @@
         let layoutMode = 'grid';
         let currentPage = 1;
         let currentFilteredBirds = birdsData;
+        let mobileFiltersOpen = false;
+
+        function toggleMobileFilters() {
+            mobileFiltersOpen = !mobileFiltersOpen;
+            const panel = document.getElementById('advanced-filters-panel');
+            if (mobileFiltersOpen) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
+        }
 
         function populateDynamicFiltersAndStats() {
             const families = [...new Set(birdsData.map(b => b.family))].sort();
             const familySelect = document.getElementById('family-select');
-            families.forEach(fam => {
-                const opt = document.createElement('option');
-                opt.value = fam;
-                opt.textContent = `${fam}`;
-                familySelect.appendChild(opt);
-            });
+            if (familySelect) {
+                families.forEach(fam => {
+                    const opt = document.createElement('option');
+                    opt.value = fam;
+                    opt.textContent = `${fam}`;
+                    familySelect.appendChild(opt);
+                });
+            }
 
-            document.getElementById('stat-total').textContent = birdsData.length;
-            document.getElementById('stat-families').textContent = families.length;
+            const statTotal = document.getElementById('stat-total');
+            if (statTotal) statTotal.textContent = birdsData.length;
+
+            const statFamilies = document.getElementById('stat-families');
+            if (statFamilies) statFamilies.textContent = families.length;
         }
 
         function setLayoutMode(mode) {
             layoutMode = mode;
-            const btnGrid = document.getElementById('btn-layout-grid');
-            const btnTable = document.getElementById('btn-layout-table');
-            if (mode === 'grid') {
-                btnGrid.className = 'p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all';
-                btnTable.className = 'p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
-            } else {
-                btnTable.className = 'p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all';
-                btnGrid.className = 'p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
-            }
+            const activeClass = 'p-2 rounded-lg bg-white text-brand-700 shadow-sm transition-all';
+            const inactiveClass = 'p-2 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+
+            ['btn-layout-grid', 'btn-layout-grid-mob'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = mode === 'grid' ? activeClass : inactiveClass;
+            });
+            ['btn-layout-table', 'btn-layout-table-mob'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = mode === 'table' ? activeClass : inactiveClass;
+            });
             renderCurrentPage();
         }
 
@@ -1691,9 +1691,9 @@
             currentCategory = category;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === category) {
-                    btn.className = 'cat-btn active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all shrink-0';
+                    btn.className = 'cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-sm transition-all shrink-0';
                 } else {
-                    btn.className = 'cat-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0';
+                    btn.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition-all shrink-0';
                 }
             });
             applyFilters(true);
@@ -1729,6 +1729,10 @@
             const selectedStatus = document.getElementById('status-select').value;
             document.getElementById('clear-search').classList.toggle('hidden', searchTerm.length === 0);
 
+            const hasSecondaryFilters = selectedRegion !== 'Todos' || selectedFamily !== 'Todos' || selectedStatus !== 'Todos';
+            const filterDot = document.getElementById('active-filters-dot');
+            if (filterDot) filterDot.classList.toggle('hidden', !hasSecondaryFilters);
+
             currentFilteredBirds = birdsData.filter(bird => {
                 const matchCat = currentCategory === 'Todos' || bird.category === currentCategory;
                 const matchRegion = selectedRegion === 'Todos' || bird.regions.includes(selectedRegion);
@@ -1751,7 +1755,126 @@
             });
 
             document.getElementById('stat-showing').textContent = currentFilteredBirds.length;
+            const mobCount = document.getElementById('mobile-header-count');
+            if (mobCount) mobCount.textContent = `${currentFilteredBirds.length} spp.`;
             renderCurrentPage();
+        }
+
+        function renderCurrentPage() {
+            const pageSizeEl = document.getElementById('page-size-select');
+            const pageSize = parseInt(pageSizeEl ? pageSizeEl.value : '36', 10) || 36;
+            const totalItems = currentFilteredBirds.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIdx = (currentPage - 1) * pageSize;
+            const pageBirds = currentFilteredBirds.slice(startIdx, startIdx + pageSize);
+
+            const grid = document.getElementById('birds-grid');
+            const tableBody = document.getElementById('birds-table-body');
+            const emptyState = document.getElementById('empty-state');
+
+            if (totalItems === 0) {
+                if (grid) grid.innerHTML = '';
+                if (tableBody) tableBody.innerHTML = '';
+                if (emptyState) emptyState.classList.remove('hidden');
+                renderPaginationControls(0, pageSize, 1);
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add('hidden');
+
+            // Renderiza a grade de cards (sempre disponível no mobile ou quando layoutMode === 'grid')
+            if (grid) {
+                grid.classList.toggle('md:hidden', layoutMode === 'table');
+                grid.innerHTML = pageBirds.map(bird => `
+                    <article id="bird-card-${bird.id}" data-bird-id="${bird.id}" onclick="openModal('${bird.id}')" class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden card-hover cursor-pointer flex flex-col justify-between group">
+                        <div>
+                            <div class="relative h-44 sm:h-48 w-full bg-slate-900 overflow-hidden">
+                                <div class="absolute inset-0">
+                                    ${getGroupIllustrationSVG(bird.category)}
+                                </div>
+                                <img
+                                    id="bird-img-${bird.id}"
+                                    src=""
+                                    alt="${bird.name} (${bird.scientific})"
+                                    class="relative z-[1] w-full h-full object-cover object-center opacity-0 group-hover:scale-105 transition-all duration-500 ease-out"
+                                >
+                                <div class="absolute inset-0 z-[2] bg-gradient-to-t from-slate-900/75 via-transparent to-black/25"></div>
+                                <span class="absolute top-2.5 left-2.5 z-[3] px-2 py-0.5 rounded-md bg-black/55 backdrop-blur-sm text-white font-mono text-[11px] font-bold">
+                                    #${String(bird.taxOrder).padStart(3, '0')}
+                                </span>
+                                <span class="absolute top-2.5 right-2.5 z-[3] px-2.5 py-0.5 rounded-md text-[11px] font-bold shadow-sm backdrop-blur-md ${bird.iucnColor}">
+                                    ${bird.iucnCode}
+                                </span>
+                                <div class="absolute bottom-2 left-2.5 right-2.5 z-[3] flex items-center justify-between gap-2 text-white text-[11px]">
+                                    <span class="font-medium bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded-md truncate">
+                                        ${bird.family}
+                                    </span>
+                                    <span class="font-semibold bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded-md shrink-0">
+                                        ${bird.lengthCm} cm
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-4">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700 truncate">
+                                        ${bird.category}
+                                    </span>
+                                    ${bird.endemic ? '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-bold shrink-0">Endêmica MA</span>' : ''}
+                                </div>
+                                <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-brand-700 transition-colors leading-snug">
+                                    ${bird.name}
+                                </h3>
+                                <p class="text-xs italic text-slate-500">${bird.scientific}</p>
+                                <p class="text-[11px] font-medium text-sky-700 mt-0.5 truncate">${bird.english}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-3.5 pt-2 flex items-center justify-between border-t border-slate-100 text-xs">
+                            <span class="text-slate-500 truncate max-w-[72%]">
+                                <i class="ph-fill ph-map-pin text-brand-600"></i> ${bird.regions[0]}
+                            </span>
+                            <span class="font-semibold text-brand-700 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1 shrink-0">
+                                Ficha <i class="ph-bold ph-arrow-right"></i>
+                            </span>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            // Renderiza a tabela compacta no desktop quando layoutMode === 'table'
+            if (tableBody) {
+                tableBody.innerHTML = pageBirds.map(bird => `
+                    <tr onclick="openModal('${bird.id}')" class="hover:bg-brand-50/40 cursor-pointer transition-colors">
+                        <td class="py-3 px-4 font-mono text-xs font-bold text-slate-500">#${String(bird.taxOrder).padStart(3, '0')}</td>
+                        <td class="py-3 px-4">
+                            <div class="font-display font-bold text-slate-900">${bird.name}</div>
+                            <div class="text-xs italic text-slate-500">${bird.scientific}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-semibold text-slate-700">${bird.family}</div>
+                            <div class="text-slate-400">${bird.order}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs font-medium text-sky-700">${bird.english}</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">
+                            <span class="font-semibold">${bird.lengthCm} cm</span> • ${bird.guild}
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${bird.iucnColor}">${bird.iucnCode}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-700">
+                                Abrir <i class="ph-bold ph-arrow-right"></i>
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            setupLazyCardImages(pageBirds);
+            renderPaginationControls(totalItems, pageSize, totalPages);
         }
 
         function goToPage(page) {
@@ -1768,15 +1891,17 @@
             const bottomControls = document.getElementById('pagination-bottom');
 
             if (totalItems === 0) {
-                topInfo.textContent = '0 espécies';
-                topControls.innerHTML = '';
-                bottomControls.innerHTML = '';
+                if (topInfo) topInfo.textContent = '0 espécies';
+                if (topControls) topControls.innerHTML = '';
+                if (bottomControls) bottomControls.innerHTML = '';
                 return;
             }
 
             const startIdx = (currentPage - 1) * pageSize + 1;
             const endIdx = Math.min(totalItems, currentPage * pageSize);
-            topInfo.textContent = `Exibindo ${startIdx}–${endIdx} de ${totalItems} espécies (Página ${currentPage} de ${totalPages})`;
+            if (topInfo) {
+                topInfo.textContent = `Exibindo ${startIdx}–${endIdx} de ${totalItems} espécies (Página ${currentPage} de ${totalPages})`;
+            }
 
             const navButtons = `
                 <button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 font-semibold text-slate-700">
@@ -1786,150 +1911,34 @@
                     Próxima →
                 </button>
             `;
-            topControls.innerHTML = navButtons;
+            if (topControls) topControls.innerHTML = navButtons;
 
             // Paginação numérica completa na base
-            let pagesHtml = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold">Anterior</button>`;
+            if (bottomControls) {
+                let pagesHtml = `<button onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold">Anterior</button>`;
 
-            const range = [];
-            for (let p = 1; p <= totalPages; p++) {
-                if (p === 1 || p === totalPages || (p >= currentPage - 2 && p <= currentPage + 2)) {
-                    range.push(p);
-                } else if (range[range.length - 1] !== '...') {
-                    range.push('...');
+                const range = [];
+                for (let p = 1; p <= totalPages; p++) {
+                    if (p === 1 || p === totalPages || (p >= currentPage - 2 && p <= currentPage + 2)) {
+                        range.push(p);
+                    } else if (range[range.length - 1] !== '...') {
+                        range.push('...');
+                    }
                 }
-            }
 
-            range.forEach(p => {
-                if (p === '...') {
-                    pagesHtml += `<span class="px-2 text-slate-400 text-xs">...</span>`;
-                } else {
-                    const activeClass = p === currentPage
-                        ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
-                    pagesHtml += `<button onclick="goToPage(${p})" class="w-8 h-8 rounded-xl border text-xs font-bold transition-colors ${activeClass}">${p}</button>`;
-                }
-            });
+                range.forEach(p => {
+                    if (p === '...') {
+                        pagesHtml += `<span class="px-2 text-slate-400 text-xs">...</span>`;
+                    } else {
+                        const activeClass = p === currentPage
+                            ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+                        pagesHtml += `<button onclick="goToPage(${p})" class="w-8 h-8 rounded-xl border text-xs font-bold transition-colors ${activeClass}">${p}</button>`;
+                    }
+                });
 
-            pagesHtml += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold">Próxima</button>`;
-            bottomControls.innerHTML = pagesHtml;
-        }
-
-        function renderCurrentPage() {
-            const grid = document.getElementById('birds-grid');
-            const tableWrapper = document.getElementById('birds-table-wrapper');
-            const tableBody = document.getElementById('birds-table-body');
-            const emptyState = document.getElementById('empty-state');
-
-            const pageSize = parseInt(document.getElementById('page-size-select').value, 10) || 36;
-            const totalItems = currentFilteredBirds.length;
-            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-            if (currentPage > totalPages) currentPage = totalPages;
-
-            renderPaginationControls(totalItems, pageSize, totalPages);
-
-            if (totalItems === 0) {
-                grid.innerHTML = '';
-                tableBody.innerHTML = '';
-                grid.classList.add('hidden');
-                tableWrapper.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            const start = (currentPage - 1) * pageSize;
-            const pageBirds = currentFilteredBirds.slice(start, start + pageSize);
-
-            if (layoutMode === 'grid') {
-                grid.classList.remove('hidden');
-                tableWrapper.classList.add('hidden');
-
-                grid.innerHTML = pageBirds.map(bird => `
-                    <article id="bird-card-${bird.id}" data-bird-id="${bird.id}" onclick="openModal('${bird.id}')" class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden card-hover cursor-pointer flex flex-col justify-between group">
-                        <div>
-                        <div class="relative h-48 sm:h-52 w-full bg-slate-900 overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0">${getGroupIllustrationSVG(bird.category)}</div>
-                            <img 
-                                id="bird-img-${bird.id}"
-                                src="" 
-                                alt="${bird.name}" 
-                                class="relative z-[1] w-full h-full object-cover object-center opacity-0 group-hover:scale-105 transition-all duration-500 ease-out"
-                            >
-                            <div class="absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/75 via-transparent to-black/25 pointer-events-none"></div>
-
-                            <div class="absolute top-2.5 left-2.5 right-2.5 z-[3] flex items-center justify-between gap-1.5">
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/55 text-white backdrop-blur-md">#${bird.taxOrder}</span>
-                                    <div class="flex items-center gap-1">
-                                        ${bird.endemic ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-purple-600/90 text-white backdrop-blur-md">Endêmica</span>` : ''}
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow-sm backdrop-blur-md ${bird.iucnColor}">${bird.iucnCode}</span>
-                                    </div>
-                                </div>
-
-                                <div class="absolute bottom-2 left-2.5 right-2.5 z-[3] flex items-center justify-between text-white text-[11px]">
-                                    <span class="font-mono bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded">${bird.family}</span>
-                                    <span class="font-medium bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded">${bird.lengthCm} cm</span>
-                                </div>
-                            </div>
-
-                            <div class="p-4">
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-wiki-600 block mb-0.5 truncate">
-                                    ${bird.english}
-                                </span>
-                                <h3 class="font-display font-bold text-base text-slate-900 group-hover:text-brand-700 transition-colors leading-snug">
-                                    ${bird.name}
-                                </h3>
-                                <p class="text-xs italic text-slate-400 mb-2">${bird.scientific}</p>
-                                <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                                    ${bird.habitat}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="px-4 pb-3.5 pt-2 flex items-center justify-between border-t border-slate-100">
-                            <span class="text-[11px] text-slate-500 truncate max-w-[68%] flex items-center gap-1">
-                                <i class="ph-fill ph-map-pin text-brand-600 shrink-0"></i>
-                                <span class="truncate">${bird.cities.slice(0, 2).join(', ')}</span>
-                            </span>
-                            <span class="text-xs font-semibold text-brand-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0">
-                                Ficha <i class="ph-bold ph-arrow-right"></i>
-                            </span>
-                        </div>
-                    </article>
-                `).join('');
-
-                setupLazyCardImages(pageBirds);
-            } else {
-                grid.classList.add('hidden');
-                tableWrapper.classList.remove('hidden');
-
-                tableBody.innerHTML = pageBirds.map(bird => `
-                    <tr onclick="openModal('${bird.id}')" class="hover:bg-slate-50 cursor-pointer transition-colors">
-                        <td class="py-3 px-4 font-mono text-xs text-slate-400">#${bird.taxOrder}</td>
-                        <td class="py-3 px-4">
-                            <div class="font-display font-bold text-slate-900">${bird.name}</div>
-                            <div class="text-xs italic text-slate-500">${bird.scientific}</div>
-                        </td>
-                        <td class="py-3 px-4">
-                            <div class="text-xs font-semibold text-slate-700">${bird.family}</div>
-                            <div class="text-[11px] text-slate-400">${bird.order}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs text-slate-600">${bird.english}</td>
-                        <td class="py-3 px-4">
-                            <div class="text-xs font-medium text-slate-800">${bird.lengthCm} cm</div>
-                            <div class="text-[11px] text-emerald-700">${bird.guild}</div>
-                        </td>
-                        <td class="py-3 px-4">
-                            <div class="flex flex-wrap gap-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-bold ${bird.iucnColor}">${bird.iucnCode}</span>
-                                ${bird.endemic ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-purple-100 text-purple-800">Endêmica</span>` : ''}
-                            </div>
-                        </td>
-                        <td class="py-3 px-4 text-right">
-                            <button class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold">Ficha</button>
-                        </td>
-                    </tr>
-                `).join('');
+                pagesHtml += `<button onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-xs font-semibold">Próxima</button>`;
+                bottomControls.innerHTML = pagesHtml;
             }
         }
 
@@ -2100,24 +2109,31 @@
             }
         });
 
+        // Gestos de deslizar (swipe) nas fotos do modal e lightbox para uso fluido no celular
+        let touchStartX = 0;
+        function attachSwipeHandlers(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                if (activeModalGallery.length <= 1) return;
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 45) {
+                    changeModalPhoto(diff < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+        attachSwipeHandlers('modal-photo-stage');
+        attachSwipeHandlers('photo-lightbox');
+
         // ==========================================
-        // 6. NAVEGAÇÃO ENTRE ABAS E QUIZ ORNITOLÓGICO
+        // 6. QUIZ E NAVEGAÇÃO ENTRE ABAS
         // ==========================================
         const quizQuestions = [
             {
-                question: "Qual espécie criticamente ameaçada de extinção é exclusiva das montanhas capixabas (Vargem Alta e Santa Teresa) e possui uma mancha vermelha na garganta?",
-                options: ["Saíra-sete-cores", "Saíra-apunhalada (Nemosia rourei)", "Tiê-sangue", "Sanhaçu-frade"],
-                correct: 1,
-                explanation: "A Saíra-apunhalada (Nemosia rourei) é uma das aves mais raras do mundo, restrita às florestas montanas do Espírito Santo."
-            },
-            {
-                question: "Qual território oceânico vinculado a Vitória (ES) é o único local de nidificação da Grazina-de-trindade no Atlântico?",
-                options: ["Ilha das Caieiras", "Ilha do Boi", "Ilha da Trindade e Martim Vaz", "Ilha de Guarapari"],
-                correct: 2,
-                explanation: "Localizada a 1.140 km da costa capixaba, a Ilha da Trindade abriga colônias exclusivas de aves marinhas oceânicas."
-            },
-            {
-                question: "Qual grande ave galiforme endêmica da Mata Atlântica tem nas matas de tabuleiro de Linhares e Sooretama seu principal refúgio no ES?",
+                question: "Qual ave ameaçada encontrada nas matas de tabuleiro de Linhares e Sooretama é símbolo da conservação no norte do Espírito Santo?",
                 options: ["Mutum-do-sudeste (Crax blumenbachii)", "Perdiz", "Codorna-amarela", "Aracuã-pintado"],
                 correct: 0,
                 explanation: "O Mutum-do-sudeste encontra nas reservas de Linhares e Sooretama uma de suas últimas populações viáveis na natureza."
@@ -2157,17 +2173,33 @@
                 stats: document.getElementById('btn-tab-stats'),
                 quiz: document.getElementById('btn-tab-quiz')
             };
+            const mobBtns = {
+                catalog: document.getElementById('mob-tab-catalog'),
+                stats: document.getElementById('mob-tab-stats'),
+                quiz: document.getElementById('mob-tab-quiz')
+            };
 
             Object.keys(views).forEach(key => {
                 if (key === viewName) {
                     views[key].classList.remove('hidden');
-                    btns[key].className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm';
+                    if (btns[key]) btns[key].className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm';
+                    if (mobBtns[key]) {
+                        mobBtns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-brand-700 font-bold text-[11px] transition-colors';
+                        const icon = mobBtns[key].querySelector('i');
+                        if (icon) icon.className = icon.className.replace('ph ', 'ph-fill ');
+                    }
                 } else {
                     views[key].classList.add('hidden');
-                    btns[key].className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                    if (btns[key]) btns[key].className = 'flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                    if (mobBtns[key]) {
+                        mobBtns[key].className = 'flex flex-col items-center justify-center gap-0.5 text-slate-500 font-medium text-[11px] transition-colors';
+                        const icon = mobBtns[key].querySelector('i');
+                        if (icon) icon.className = icon.className.replace('ph-fill ', 'ph ');
+                    }
                 }
             });
 
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             if (viewName === 'quiz') startQuiz();
         }
 
